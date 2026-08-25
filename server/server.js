@@ -12,6 +12,9 @@ import {Server} from "socket.io";
 
 // create Express app and HTTP server
 const app = express();
+app.get("/", (req, res) => {
+  res.send("QuickChat backend is working!");
+});
 const server = http.createServer(app)
 
 //initilise socket.io server
