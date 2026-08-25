@@ -16,9 +16,7 @@ app.use((req, res, next) => {
   console.log("REQUEST:", req.method, req.url);
   next();
 });
-app.get("/", (req, res) => {
-  res.send("QuickChat backend is working!");
-});
+
 const server = http.createServer(app)
 
 //initilise socket.io server
@@ -64,6 +62,10 @@ app.use(cors());
 app.use("/api/status",(req, res)=> res.send("server is live"));
 app.use("/api/auth",userRouter);
 app.use("/api/messages",messageRouter);
+
+app.use((req, res) => {
+  res.status(200).send(`QuickChat backend received: ${req.method} ${req.url}`);
+});
 //  connecrt tpo mongo db
 await connectDB();
 
